@@ -275,4 +275,64 @@
         }
     </div>
     }
+
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
+
+
+
+        <button (click)="mostrarModalAyuda.set(true)"
+            class="relative bg-red-600 hover:bg-red-700 text-white px-5 py-3.5 rounded-full shadow-2xl transition-all hover:scale-105 flex items-center gap-3">
+
+            <!-- <span class="absolute inset-0 rounded-full bg-slate-400 animate-ping opacity-25"></span> -->
+
+            <svg class="h-5 w-5 relative z-10" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
+                    clip-rule="evenodd" />
+            </svg>
+
+            <span class="relative z-10 font-black text-xs uppercase tracking-tight">
+                Tutorial de uso
+            </span>
+        </button>
+    </div>
+
+    @if (mostrarModalAyuda()) {
+    <div class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-300">
+        <div (click)="mostrarModalAyuda.set(false)" class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm"></div>
+
+        <div
+            class="relative bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300">
+            <div class="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                    <svg class="h-5 w-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" />
+                    </svg>
+                    Tutorial: ¿Cómo usar el sistema?
+                </h3>
+                <button (click)="mostrarModalAyuda.set(false)"
+                    class="text-slate-400 hover:text-red-500 transition-colors">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="aspect-video bg-black">
+                <iframe class="w-full h-full" src="assets/video/Tutorial - Nuestra herramienta de consulta BCRA .mp4"
+                    title="Tutorial de uso" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="p-4 bg-slate-50 text-center">
+                <p class="text-[11px] text-slate-500">Si tenés dudas adicionales, contactá con el administrador del
+                    sistema.</p>
+            </div>
+        </div>
+    </div>
+    }
 </main>
