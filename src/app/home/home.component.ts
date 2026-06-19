@@ -51,6 +51,7 @@ export class HomeComponent {
 
   loteParaEnviar = signal<string[]>([]);
   consultasAcumuladas = signal<ConsultaCuit[]>([]);
+  mostrarModalAyuda = signal<boolean>(false);
   payloadFinal = signal<{ data: ResumenEnvio[] } | null>(null);
 
   agregarCuitALote() {
