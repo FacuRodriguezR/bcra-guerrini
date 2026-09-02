@@ -223,10 +223,12 @@ export class HomeComponent {
     if (data?.causales) {
       data.causales.forEach((c: any) => {
         c.entidades?.forEach((ent: any) => {
+          // Quitamos "det.fechaPago === null" para que evalúe TODOS los cheques de los últimos 3 meses
           const detallesRecientes = ent.detalle?.filter((det: any) => {
             const fechaRechazo = new Date(det.fechaRechazo);
-            return det.fechaPago === null && fechaRechazo >= tresMesesAtras;
+            return fechaRechazo >= tresMesesAtras;
           }) || [];
+
           detallesRecientes.forEach((det: any) => {
             if (c.causal === "SIN FONDOS") {
               cantidadChequesSinFondo++;
@@ -234,6 +236,7 @@ export class HomeComponent {
               tieneChequesSinFondoRecientes = true;
             }
           });
+
           if (detallesRecientes.length > 0) {
             chequesFiltrados.push({ entidad: ent.entidad, causal: c.causal, detalle: detallesRecientes });
           }
